@@ -1,0 +1,29 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Vector DB / data
+chroma_db/
+*.faiss
+*.index
+ai-service/data/vectorstore/
+
+# Uploads
+uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
