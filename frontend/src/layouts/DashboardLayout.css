@@ -1,0 +1,130 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 60px;
+  padding: 0 1rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.navbar-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar-name {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.menu-toggle {
+  display: none;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ---------- Sidebar + content ---------- */
+.shell-body {
+  flex: 1;
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 1rem 0.75rem;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.25rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover:not(.nav-disabled) {
+  background: var(--color-bg);
+}
+
+.nav-active {
+  background: #eef2ff;
+  color: var(--color-primary);
+}
+
+.nav-disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.nav-disabled small {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--color-bg);
+  font-size: 0.7rem;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .navbar-name {
+    display: none;
+  }
+
+  .sidebar {
+    display: none;
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    box-shadow: 4px 0 16px rgba(31, 41, 55, 0.12);
+  }
+
+  .sidebar-open {
+    display: block;
+  }
+}
