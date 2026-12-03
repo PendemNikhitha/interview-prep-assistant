@@ -5,6 +5,7 @@ import DashboardLayout from './layouts/DashboardLayout'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
+import Practice from './pages/Practice'
 import Signup from './pages/Signup'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/practice" element={<Practice />} />
         </Route>
       </Route>
 
