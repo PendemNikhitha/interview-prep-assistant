@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Practice', to: '/practice' },
   { label: 'Coding', soon: true },
-  { label: 'Resume Check', soon: true },
+  { label: 'Resume Check', to: '/resume' },
   { label: 'Progress', soon: true },
 ]
 
