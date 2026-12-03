@@ -78,6 +78,14 @@ a {
   text-decoration: none;
 }
 
+/* ---------- Panels ---------- */
+.panel {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
 /* ---------- Form fields ---------- */
 .field {
   margin-bottom: 1rem;

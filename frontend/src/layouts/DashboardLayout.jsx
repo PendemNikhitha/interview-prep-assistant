@@ -6,7 +6,7 @@ import './DashboardLayout.css'
 // Only Dashboard has a page today. The rest are placeholders for later tasks.
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard' },
-  { label: 'Practice', soon: true },
+  { label: 'Practice', to: '/practice' },
   { label: 'Coding', soon: true },
   { label: 'Resume Check', soon: true },
   { label: 'Progress', soon: true },
