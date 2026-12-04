@@ -2,3 +2,43 @@
   margin: 0 0 1.5rem;
   color: var(--color-muted);
 }
+
+.dashboard-empty {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+}
+
+.dashboard-heading {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.quick-link:hover {
+  border-color: var(--color-primary);
+}
+
+.quick-link strong {
+  color: var(--color-primary);
+}
+
+.quick-link span {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}

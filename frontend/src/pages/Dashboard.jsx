@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   CartesianGrid,
   Line,
@@ -8,36 +10,38 @@ import {
   YAxis,
 } from 'recharts'
 import useAuth from '../context/useAuth'
+import { getProgress } from '../services/progressService'
 import './Dashboard.css'
 
-// Mock data. Replace with real API data once the backend endpoints are live.
-const STATS = [
-  { label: 'Mock interviews', value: 12 },
-  { label: 'Average score', value: '74%' },
-  { label: 'Coding problems solved', value: 31 },
-  { label: 'Resume ATS score', value: '82' },
-]
-
-const SCORE_HISTORY = [
-  { week: 'Week 1', score: 52 },
-  { week: 'Week 2', score: 61 },
-  { week: 'Week 3', score: 66 },
-  { week: 'Week 4', score: 72 },
-  { week: 'Week 5', score: 74 },
+const QUICK_LINKS = [
+  { to: '/practice', label: 'Practice interview', text: 'Answer questions and get feedback.' },
+  { to: '/coding', label: 'Coding practice', text: 'Solve a problem in JavaScript or Python.' },
+  { to: '/resume', label: 'Resume check', text: 'See how your resume scores.' },
+  { to: '/progress', label: 'Full progress', text: 'Charts and your recent history.' },
 ]
 
 export default function Dashboard() {
   const { user } = useAuth()
+  // Read once when the page opens (same data the Progress page uses).
+  const [progress] = useState(getProgress)
+  const { attempts, average, best, trend, solved, totalProblems } = progress
+
+  const stats = [
+    { label: 'Practice interviews', value: attempts },
+    { label: 'Average score', value: attempts ? `${average}%` : '–' },
+    { label: 'Best score', value: attempts ? `${best}%` : '–' },
+    { label: 'Problems solved', value: `${solved.length} / ${totalProblems}` },
+  ]
 
   return (
     <div className="dashboard">
       <h1>Hello, {user?.name}</h1>
       <p className="dashboard-subtitle">
-        Here is a snapshot of your interview preparation. (Sample data)
+        Here is a snapshot of your interview preparation.
       </p>
 
       <section className="stat-grid" aria-label="Summary">
-        {STATS.map((stat) => (
+        {stats.map((stat) => (
           <article className="stat-card" key={stat.label}>
             <span className="stat-value">{stat.value}</span>
             <span className="stat-label">{stat.label}</span>
@@ -47,22 +51,44 @@ export default function Dashboard() {
 
       <section className="panel" aria-label="Score progress">
         <h2>Score progress</h2>
-        <div className="chart-box">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={SCORE_HISTORY}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="week" />
-              <YAxis domain={[0, 100]} />
-              <Tooltip />
-              <Line
-                type="monotone"
-                dataKey="score"
-                stroke="#4f46e5"
-                strokeWidth={2}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+        {attempts === 0 ? (
+          <p className="dashboard-empty">
+            No practice interviews yet.{' '}
+            <Link to="/practice">Start your first one</Link> and your scores will
+            appear here.
+          </p>
+        ) : (
+          <div className="chart-box">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={trend}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="attempt" />
+                <YAxis domain={[0, 100]} />
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="score"
+                  stroke="#4f46e5"
+                  strokeWidth={2}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </section>
+
+      <section aria-label="Quick links">
+        <h2 className="dashboard-heading">Jump back in</h2>
+        <ul className="quick-links">
+          {QUICK_LINKS.map((link) => (
+            <li key={link.to}>
+              <Link to={link.to} className="panel quick-link">
+                <strong>{link.label}</strong>
+                <span>{link.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   )
