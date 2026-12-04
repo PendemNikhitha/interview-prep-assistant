@@ -3,13 +3,13 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth'
 import './DashboardLayout.css'
 
-// Only Dashboard has a page today. The rest are placeholders for later tasks.
+// Sidebar links. An item with `soon: true` shows as a greyed-out placeholder.
 const NAV_ITEMS = [
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Practice', to: '/practice' },
   { label: 'Coding', to: '/coding' },
   { label: 'Resume Check', to: '/resume' },
-  { label: 'Progress', soon: true },
+  { label: 'Progress', to: '/progress' },
 ]
 
 export default function DashboardLayout() {
