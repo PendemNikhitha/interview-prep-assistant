@@ -116,19 +116,3 @@
   padding: 0;
   list-style: none;
 }
-
-.chip {
-  padding: 0.15rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-}
-
-.chip-good {
-  background: var(--color-success-bg);
-  color: var(--color-success);
-}
-
-.chip-bad {
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-}

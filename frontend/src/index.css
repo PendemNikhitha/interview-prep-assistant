@@ -78,6 +78,37 @@ a {
   text-decoration: none;
 }
 
+.btn-solid {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-solid:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.chip-good {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.chip-bad {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.chip-warn {
+  background: #fffbeb;
+  color: #92400e;
+}
+
 /* ---------- Panels ---------- */
 .panel {
   padding: 1.25rem;

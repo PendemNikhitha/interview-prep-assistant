@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
 import PublicOnlyRoute from './components/PublicOnlyRoute'
 import DashboardLayout from './layouts/DashboardLayout'
+import Coding from './pages/Coding'
+import CodingProblem from './pages/CodingProblem'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
@@ -23,6 +25,8 @@ export default function App() {
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/practice" element={<Practice />} />
+          <Route path="/coding" element={<Coding />} />
+          <Route path="/coding/:problemId" element={<CodingProblem />} />
           <Route path="/resume" element={<ResumeCheck />} />
         </Route>
       </Route>
