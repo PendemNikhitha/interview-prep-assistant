@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Practice from './pages/Practice'
+import Progress from './pages/Progress'
 import ResumeCheck from './pages/ResumeCheck'
 import Signup from './pages/Signup'
 
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/coding" element={<Coding />} />
           <Route path="/coding/:problemId" element={<CodingProblem />} />
           <Route path="/resume" element={<ResumeCheck />} />
+          <Route path="/progress" element={<Progress />} />
         </Route>
       </Route>
 

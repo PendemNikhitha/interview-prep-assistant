@@ -1,0 +1,41 @@
+.progress {
+  max-width: 900px;
+}
+
+.progress > .panel {
+  margin-bottom: 1rem;
+}
+
+.progress-intro {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
+}
+
+.progress-empty p {
+  margin: 0 0 0.5rem;
+  color: var(--color-muted);
+}
+
+.progress-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.progress-list li:last-child {
+  border-bottom: 0;
+}
+
+.progress-date {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
